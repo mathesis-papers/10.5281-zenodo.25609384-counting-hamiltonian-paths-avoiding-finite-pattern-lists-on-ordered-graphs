@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 90659,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "ec804cadbfede46fca78baa690e4dcd26dd8b0da6b9cb5f607203f9bb30bb9bb",
+      "sha256": "ec804cadbfede46fca78baa690e4dcd26dd8b0da6b9cb5f607203f9bb30bb9bb"
+    },
+    "source": {
+      "bytes": 16415,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "5b67d49b1a756d1fb9dac1981437bc9e1168659deec5c1cd333625de61501c40",
+      "sha256": "5b67d49b1a756d1fb9dac1981437bc9e1168659deec5c1cd333625de61501c40"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend Zixuan He's solution (30 November 2026, WRS-P000092-v1, Theorem 1, p. 2) of Nadler's bounded-jump counting question (arXiv:2610.02526v1, §9.2, p. 47) to arbitrary finite lists of forbidden classical patterns by recording each value's successor. For fixed jump bound and list, we count the permutations of length n ≥ 2 in O(n log n) bit operations. More generally, suppose that at every cut in an ordered graph at most a fixed number of earlier vertices have a later neighbor. Given a sequence of reusable slots encoding the edges, we count avoiding oriented Hamiltonian paths in O(n log² n) bit operations, even when an edge spans the entire order.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 4,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L695"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 90659,
+      "sha256": "ec804cadbfede46fca78baa690e4dcd26dd8b0da6b9cb5f607203f9bb30bb9bb",
+      "url": "/api/v1/collected-papers/nadler-2026-bounded-jump-finite-state/files/pdf?version=4"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T17:37:40.818661653Z",
+    "record": "nadler-2026-bounded-jump-finite-state",
+    "repository_name": "10.5281-zenodo.25609384-counting-hamiltonian-paths-avoiding-finite-pattern-lists-on-ordered-graphs",
+    "source": {
+      "bytes": 16415,
+      "sha256": "5b67d49b1a756d1fb9dac1981437bc9e1168659deec5c1cd333625de61501c40",
+      "url": "/api/v1/collected-papers/nadler-2026-bounded-jump-finite-state/files/source?version=4"
+    },
+    "title": "Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T17:37:40.818661653Z",
+        "revision": "4",
+        "version": 4,
+        "version_label": null
+      }
+    ],
+    "work": "nadler-2026-bounded-jump-finite-state"
+  }
+}

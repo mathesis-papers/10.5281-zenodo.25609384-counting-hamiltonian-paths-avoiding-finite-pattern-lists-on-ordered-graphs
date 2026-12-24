@@ -1,0 +1,23 @@
+{
+  "id": "nadler-2026-bounded-jump-finite-state",
+  "revision": 4,
+  "problem_ids": [
+    "nadler-2026-bounded-jump-finite-state"
+  ],
+  "topic": "Finite-state enumeration for bounded jumps and ordered graphs of bounded vertex separation",
+  "title": "Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We extend Zixuan He's solution (30 November 2026, WRS-P000092-v1, Theorem 1, p. 2) of Nadler's bounded-jump counting question (arXiv:2610.02526v1, §9.2, p. 47) to arbitrary finite lists of forbidden classical patterns by recording each value's successor. For fixed jump bound and list, we count the permutations of length n ≥ 2 in O(n log n) bit operations. More generally, suppose that at every cut in an ordered graph at most a fixed number of earlier vertices have a later neighbor. Given a sequence of reusable slots encoding the edges, we count avoiding oriented Hamiltonian paths in O(n log² n) bit operations, even when an edge spans the entire order.",
+  "summary": "He proved the increasing-pattern count and rationality for positive parameters and gave an online profile for 123 on proper interval graphs. The successor encoding treats every finite forbidden list. Assigning earlier endpoints to reusable slots extends the graph count to bounded vertex separation in the given order. Lean covers the permutation encoding, automaton, exact permutation count and suffix counter width. The graph construction, bit bounds and generating function have written proofs.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L695"
+}

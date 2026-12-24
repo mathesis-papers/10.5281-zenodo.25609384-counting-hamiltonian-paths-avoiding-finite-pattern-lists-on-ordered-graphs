@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25609384-counting-hamiltonian-paths-avoiding-finite-pattern-lists-on-ordered-graphs/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25609384-counting-hamiltonian-paths-avoiding-finite-pattern-lists-on-ordered-graphs/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25609384-counting-hamiltonian-paths-avoiding-finite-pattern-lists-on-ordered-graphs",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25609384-counting-hamiltonian-paths-avoiding-finite-pattern-lists-on-ordered-graphs/",
+  "slides": [],
+  "version": 4,
+  "visualizations": [],
+  "work": "nadler-2026-bounded-jump-finite-state"
+}

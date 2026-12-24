@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:nadler-2026-bounded-jump-finite-state:4:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L695"
+      },
+      "lineage": "collected:nadler-2026-bounded-jump-finite-state:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "nadler-2026-bounded-jump-finite-state",
+      "scope": "in_scope",
+      "statement": "Fix a finite list $B$ of forbidden classical permutation patterns.\n\\begin{enumerate}\n\\item Fix an integer $m\\ge0$. We can construct a deterministic finite\nautomaton $D_{m,B}$ over $\\{-m,\\ldots,m\\}$ whose accepted words\nof length $n\\ge0$ encode bijectively the permutations of $[n]$ avoiding\n$B$ with all adjacent differences at most $m$ in absolute value.\nTheir exact count takes $O_{m,B}((n+1)\\log(n+2))$ bit operations.\n\\item Fix an integer $s\\ge0$. Let a simple graph on $[n]$ be supplied\nas a slot word. At each vertex this word lists the slots of its earlier\nneighbors, releases slots whose last use has passed and assigns one\nof the $s$ slots to the vertex if it has a later neighbor. The oriented Hamiltonian paths whose vertex lists\navoid $B$ admit a bijective finite-state encoding over this input.\nCounting them takes $O_{s,B}((n+1)\\log^2(n+2))$ bit operations.\nFor any fixed integer $m\\ge0$, the same time bound with $s=m$\nholds if all edges $\\{x,y\\}$ have $|x-y|\\le m$ and the input gives\na bit mask of neighbor offsets $y-x$ at each $x$.\n\\end{enumerate}\nAll parameter factors are computable and include automaton construction.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question",
+      "toolchain": null,
+      "version": 4,
+      "work": "nadler-2026-bounded-jump-finite-state"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:nadler-2026-bounded-jump-finite-state:4:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L695"
+      },
+      "lineage": "collected:nadler-2026-bounded-jump-finite-state:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "nadler-2026-bounded-jump-finite-state",
+      "scope": "in_scope",
+      "statement": "For integers $m,n\\ge0$ and $k\\ge1$, the permutations of $[n]$ with all\nabsolute adjacent differences at most $m$ and longest increasing subsequence\nof length at most $k-1$ can be counted in\n$O(f(m,k)(n+1)\\log(n+2))$ bit operations for a computable $f$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question",
+      "toolchain": null,
+      "version": 4,
+      "work": "nadler-2026-bounded-jump-finite-state"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:nadler-2026-bounded-jump-finite-state:4:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L695"
+      },
+      "lineage": "collected:nadler-2026-bounded-jump-finite-state:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "nadler-2026-bounded-jump-finite-state",
+      "scope": "in_scope",
+      "statement": "For any fixed integer $m\\ge0$ and finite list $B$ of classical patterns,\nlet $a_n$ count permutations of $[n]$ avoiding $B$ with all absolute\nadjacent differences at most $m$. Then $\\sum_{n\\ge0}a_nz^n$ is rational.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question",
+      "toolchain": null,
+      "version": 4,
+      "work": "nadler-2026-bounded-jump-finite-state"
+    }
+  ]
+}

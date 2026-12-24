@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question},
+pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Permutation patterns and finite automata; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation\\[3pt]
+\large Extending He's solution to Nadler's bounded-jump counting question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Zixuan He's solution (30 November 2026,
+\cite[Theorem~1, p.~2]{he}) of Nadler's bounded-jump counting question
+(arXiv:2610.02526v1, \S9.2, p.~47) to arbitrary finite lists of forbidden
+classical patterns by recording each value's successor.
+For fixed jump bound and list, we count the permutations of length
+$n\ge2$ in $O(n\log n)$ bit operations.
+More generally, suppose that at every cut in an ordered graph at most
+a fixed number of earlier vertices have a later neighbor.
+Given a sequence of reusable slots encoding the edges, we count avoiding
+oriented Hamiltonian paths in $O(n\log^2 n)$ bit operations, even
+when an edge spans the entire order.
+\end{abstract}
+
+\section{The questions and the result}
+Nadler \cite[\S9.2, p.~47]{nadler} proposes
+``to determine for which patterns $\tau$ the class $C_{n,m}(\tau)$ admits
+a finite-state description for fixed $m$'' and poses the ``algorithmic question of whether, for fixed
+$m$ and $k$, bounded-jump permutations satisfying
+$\operatorname{LIS}(\pi)\le k-1$ can still be counted in $f(m,k)n^{O(1)}$
+time for some function $f$.'' Here LIS denotes the longest increasing
+subsequence length. Every classical pattern admits such a description,
+and the answer to the counting question is yes.
+
+For positive jump bounds and the pattern $123$, Nadler gives a reverse-diagonal bound and an active-profile
+transfer \cite[Theorem~1 and \S3]{nadler}. Mayama and Akita use two
+endpoint thresholds for $132$ \cite[Theorem~2.4, p.~6]{mayama}.
+For $12\cdots k$ with $m\ge1$ and $k\ge2$, He \cite[\S\S2--5 and Appendix~A]{he}
+bounds the distance from the reverse diagonal by $m(k-2)$ and detects
+forbidden tuples in a bounded window. A later proof by Schubr
+\cite[Theorem~1.3 and \S2]{schubr} uses displacements after complementation
+for $k\ge3$ and $m\ge1$. For general patterns we can dispense with localization.
+The jump bound makes successor edges local in \emph{value} order.
+Reachability along those edges recovers the order needed for the
+pattern test, even when its witnesses lie far apart.
+The same idea works for long edges if their earlier endpoints can be
+remembered in a bounded number of slots. A product of transition matrices
+then separates the cost of exact arithmetic from the description of the graph.
+
+Write $[n]=\{1,\ldots,n\}$ and let $S_n$ be its permutations. Let $C_{n,m}(B)$ be the permutations $\pi$ of $[n]$
+with $|\pi_{i+1}-\pi_i|\le m$ for $1\le i<n$, avoiding each permutation $\tau$ in
+a finite list $B$. A classical occurrence of $\tau\in S_r$ is a choice of
+$i_1<\cdots<i_r$ with $\pi_{i_a}<\pi_{i_b}$ exactly when $\tau(a)<\tau(b)$.
+If $r=0$, the empty occurrence is allowed in every permutation.
+
+An oriented Hamiltonian path lists each vertex once, with consecutive
+vertices adjacent. We count the empty listing once before filtering by $B$.
+For a simple graph on $[n]$, put
+\[
+ H_t=\{x\le t : x\in[n],\ \{x,y\}\text{ is an edge for some } y>t\}.
+\]
+The maximum of $|H_t|$ over $0\le t\le n$ is the vertex separation of
+the given order (see Lengauer \cite{lengauer} and Kinnersley \cite{kin}).
+At separation at most $s$, assign the members of $H_t$ distinct slots in
+$[s]$. A vertex keeps its slot until it leaves this set. The letter at $t$
+first lists the slots of the earlier neighbors of $t$, then the slots to
+release, then a free slot to assign to $t$ if $t\in H_t$.
+Use sets for the two lists and a null symbol for no assignment.
+Every earlier neighbor lies in $H_{t-1}$, and a free slot exists after
+the releases whenever one is needed, since $|H_t|\le s$.
+We call the resulting input a slot word.
+
+\begin{theorem}\label{thm:main}
+Fix a finite list $B$ of forbidden classical permutation patterns.
+\begin{enumerate}
+\item Fix an integer $m\ge0$. We can construct a deterministic finite
+automaton $D_{m,B}$ over $\{-m,\ldots,m\}$ whose accepted words
+of length $n\ge0$ encode bijectively the permutations of $[n]$ avoiding
+$B$ with all adjacent differences at most $m$ in absolute value.
+Their exact count takes $O_{m,B}((n+1)\log(n+2))$ bit operations.
+\item Fix an integer $s\ge0$. Let a simple graph on $[n]$ be supplied
+as a slot word. At each vertex this word lists the slots of its earlier
+neighbors, releases slots whose last use has passed and assigns one
+of the $s$ slots to the vertex if it has a later neighbor. The oriented Hamiltonian paths whose vertex lists
+avoid $B$ admit a bijective finite-state encoding over this input.
+Counting them takes $O_{s,B}((n+1)\log^2(n+2))$ bit operations.
+For any fixed integer $m\ge0$, the same time bound with $s=m$
+holds if all edges $\{x,y\}$ have $|x-y|\le m$ and the input gives
+a bit mask of neighbor offsets $y-x$ at each $x$.
+\end{enumerate}
+All parameter factors are computable and include automaton construction.
+\end{theorem}
+
+Indeed, if all edges have length at most $m$, then $H_t$ lies among the
+last $m$ vertices of the prefix. The converse fails even for graphs with
+Hamiltonian paths. For $n\ge4$, join vertex $1$ to every vertex of the
+path $2,3,\ldots,n$. At each cut only $1$ and possibly the last prefix
+vertex have later neighbors, but the edge $\{1,n\}$ has length $n-1$.
+
+\section{The successor word and its language}
+Given a nonempty permutation with jumps bounded by $m$, put $w_{\pi_i}=\pi_{i+1}-\pi_i$ for $i<n$ and
+$w_{\pi_n}=0$. Read the word in increasing value order. For example, $231$ gives $(0,1,-2)$. Given any candidate
+word $w$, draw the edge $x\to x+w_x$ when $w_x\ne 0$ and the target belongs to
+$[n]$. Word positions carry the order $<$ and letter predicates $P_d(x)$, meaning
+$w_x=d$. For each fixed $d\ne0$, the condition $y=x+d$ is expressible by a chain
+of $|d|$ immediate successor steps in the word order (in reverse for $d<0$).
+The immediate-successor relation says $x<y$ with no position strictly between
+them. Thus the edge relation $E(x,y)$ is first-order. Take the disjunction over $d\ne0$ of the conjunction
+of $P_d(x)$ with its distance test.
+
+Define reachability by a monadic second-order formula, with $X$ ranging over
+subsets of word positions. We set
+\[
+ R(x,y)\;\Longleftrightarrow\;
+ \forall X\bigl[(X(x)\wedge
+ \forall u\,\forall v\,((X(u)\wedge E(u,v))\Rightarrow X(v)))
+ \Rightarrow X(y)\bigr].
+\]
+Every forward walk from $x$ stays in any successor-closed set containing $x$.
+Conversely, the vertices reachable from $x$ by a walk, including $x$, form
+such a set. Hence $R$ is exactly reachability, including the zero-step walk.
+
+For a nonempty word require every nonzero letter to have a target, exactly one
+zero letter, and a vertex $s$ of indegree zero with $R(s,y)$ for every $y$.
+These conditions force a single path covering the word positions. In fact the
+edge relation is functional, so the walk from $s$ reaches the zero-letter
+vertex. It cannot repeat a vertex before reaching it, since a repetition would
+trap the walk in a cycle. By reachability it visits all vertices. All vertices
+other than $s$ have an incoming edge, so $s$ and the resulting permutation are
+unique. Conversely, a permutation with jumps bounded by $m$ gives a word satisfying these conditions.
+The empty word is a separate allowed path case.
+
+On a path word, $\tau\in S_r$ occurs precisely if there are distinct word
+positions $x_1,\ldots,x_r$ with $R(x_a,x_{a+1})$ for $1\le a<r$ and
+$x_a<x_b$ whenever $\tau(a)<\tau(b)$. Reachability orders these positions in the
+decoded permutation. Comparison in the word orders their values. The formula
+is true without witnesses when $r=0$. Conjoining its negation for every
+$\tau\in B$ with the path condition gives a sentence defining exactly the desired
+word language. In particular the empty word is accepted exactly when $B$
+contains no length-zero pattern. When $m=0$ there are no words representing
+permutations of length greater than one.
+
+\paragraph{From the sentence to a DFA.}
+Use the finite-word automata construction of B\"uchi \cite{buchi}, as follows.
+Add a Boolean track for each variable. A position track must have
+exactly one mark. A set track is arbitrary. Finite scans recognize
+singleton tracks and the atomic tests. Equality tests coincidence of marks,
+and order compares their scan order. Membership and the letter predicates check
+the set bit or letter at the mark. Intersections use products, and complements
+are taken relative to valid tracks. For an existential quantifier, start with
+the automaton on all tracks (including the singleton requirement for a position
+variable). Erasing the quantified track lets a nondeterministic automaton guess
+its bits. Determinize by tracking the subset of possible states. This gives an
+effective induction through all formulas, since universal quantifiers follow
+from negation and existential quantification. Applied to the sentence above
+it gives $D_{m,B}$, with no tracks and no dependence on $n$.
+
+\section{From fixed jumps to long edges}
+\paragraph{Local masks.}
+Write $Q,q_0,F,\delta$ for the states, start, accepting set and transition
+function of $D_{m,B}$. For a graph $G$ with edge lengths at most $m$, define
+\[
+ S_x=\{0\}\cup\{y-x:\{x,y\}\in E(G)\},\qquad
+ M_x(q,r)=|\{d\in S_x:\delta(q,d)=r\}|.
+\]
+A nonzero successor letter at $x$ now specifies an edge of $G$.
+Conversely every path of the stated kind uses only such letters and the
+terminal zero, so the bijection restricts in both directions.
+Let $e$ be the row indicating $q_0$ and $u$ the column indicating $F$.
+The exact answer is
+\[
+ e M_1\cdots M_n u. \tag{1}
+\]
+Indeed the $(q,r)$ entry of a consecutive block product counts the allowed
+words on that block taking $q$ to $r$. This holds for one letter by
+definition and for concatenation by summing over the unique intermediate
+state. The empty product is the identity.
+
+\paragraph{Slot words.}
+Fix one input word for the graph. Decorate each listed neighbor slot
+at each arrival. The mark omits the edge, directs it toward the new
+vertex or directs it away. Each graph edge is offered
+exactly once, at its larger endpoint. We show how to recognize the
+decorations giving a single avoiding path.
+
+For $x<y$, the earlier endpoint $x$ occupies slot $i$ when $y$ arrives
+exactly if $x$ was assigned $i$ and no position $z$ with $x<z<y$ released $i$.
+A release at $y$ takes effect \emph{after} the edge choices at $y$.
+Thus the occupancy test is first-order, including when a released slot
+is immediately reused. Intersect the test with the appropriate mark at
+$y$ and disjoin over $i\in[s]$. The two possible direction marks
+define $E(x,y)$ and $E(y,x)$ respectively.
+
+For a nonempty word require outdegree at most one everywhere, exactly
+one vertex of outdegree zero, and a vertex of indegree zero reaching
+all vertices. The walk argument in \S2 applies verbatim, with the sink
+in place of the zero letter. Use the same empty case and forbidden
+tuple tests. The track construction therefore gives a deterministic
+automaton over decorated letters. A path determines every mark, since
+every edge outside the path must be omitted. Conversely the directed
+edges of an accepted decoration determine a unique path. Fixing the
+input avoids counting different assignments of slots to the same graph.
+
+In (1) use the new automaton and let $M_x(q,r)$ count decorations of the
+given letter at $x$ taking $q$ to $r$. There are at most $3^s$ choices per
+position, even if an occupied slot has been held since the first position.
+The same block argument proves (1) for these matrices.
+
+\section{Bit complexity}
+\paragraph{Cost of the ordered product.}
+Put $A=2m+1$ for masks (including zero) and $A=3^s$ for slots.
+Each input letter has bounded size for fixed parameters.
+A block of length $b$ has at most $A^b$ words, so every entry and every
+partial sum in its product uses $O(b+1)$ bits for fixed parameters. For $n>0$ pad the list
+on the right with identities to the next power of two $N$ (allowing $N=n$).
+Multiply adjacent pairs in order, repeating until one matrix remains.
+No commutation of the factors is needed.
+
+Harvey and van der Hoeven \cite[Theorem~1.1]{fast} multiply two
+$L$-bit integers in $O(L\log(L+1))$ bit operations on a deterministic
+multitape Turing machine. At level $j$ there are $N/2^j$ matrix products
+of fixed dimension on entries of $O(2^j)$ bits. Sequentially reading
+adjacent pairs, forming each product and writing it to a second tape
+costs $O(N(j+1))$ per level for arithmetic and copying. Swap tape roles between passes. Rewinding costs $O(N)$ per pass.
+The level lengths and block sizes can be tracked in binary, even allowing
+$O(\log(N+1))$ bookkeeping per matrix. There are fewer than $2N$ matrices
+in total. Summing over $1\le j\le\log_2 N$ gives $O(N\log^2(N+1))$.
+The initial scan and final sum fit this bound, and $N<2n$.
+
+\paragraph{A single transition matrix.}
+With every offset allowed, let $M$ count transitions over the full alphabet.
+The path test already rejects targets outside $[n]$. Thus the answer
+is $eM^nu$. Read the binary digits of $n$ from the most significant
+end, starting with the identity. Square the current power and multiply
+by $M$ for a one bit. The exponent after each step is exactly the prefix
+read so far. With $j$ digits remaining, that exponent is at most $n/2^j$.
+For $n\ge1$ the cost, including scanning the matrices, is bounded up to
+parameter factors by
+\[
+ \sum_{j=0}^{\lfloor\log_2 n\rfloor}
+ O((1+n/2^j)\log(n+2))=O(n\log(n+2)).
+\]
+The identity handles $n=0$ in both algorithms. This proves Theorem~1.
+
+\paragraph{An elementary alternative.}
+For $\alpha=\log_2 3$, the method of Karatsuba and Ofman
+\cite[pp.~293--294]{ko} costs $O(L^\alpha)$ bit operations on $L\ge1$
+bits. Indeed, pad to a power of two and write the inputs as $aR+b,cR+d$,
+where $R$ is two raised to half the padded bit length and the halves
+are in $[0,R)$. Use the three half-length products $ac,bd,(a-b)(d-c)$.
+Their sum gives $ad+bc$, so shifts and linear-time signed additions
+suffice for reassembly. For padded length $2^j$ the cost thus satisfies
+$T_j\le3T_{j-1}+O(2^j)$, giving $T_j=O(3^j)$ by division by $3^j$
+and geometric summation.
+
+At level $j$ of the ordered product there are $N/2^j$
+matrix multiplications on entries of $O(2^j)$ bits. Hence the cost,
+up to a computable parameter factor, is bounded by
+\[
+ N+\sum_{j=1}^{\log_2 N} (N/2^j)2^{j\alpha}
+ =O(N^\alpha),
+\]
+since $2^{\alpha-1}=3/2$. This gives $O((n+1)^\alpha)$ bit time for
+either graph input without the fast multiplication theorem.
+
+\paragraph{Counting by additions.}
+With every letter allowed, the suffix counts satisfy
+\[
+ T_0(q)=\mathbf{1}_{q\in F},\qquad
+ T_{t+1}(q)=\sum_{d=-m}^{m} T_t(\delta(q,d)).
+\]
+By distinguishing the first letter, $T_t(q)$ counts the length-$t$ suffixes
+accepted from $q$. Letters with the same target contribute individually. Thus
+$T_n(q_0)=|C_{n,m}(B)|$, by the bijection. With $A=2m+1$, each $T_t(q)$ and each
+partial sum forming it is at most $A^t$. At $t\le n$ the bit length is at most
+$1+n(1+\lfloor\log_2 A\rfloor)$. The recurrence uses at most $n|Q|A$
+additions and two rows of counters. With sequential scans of the rows, one full update takes at most a
+parameter-dependent constant times $t+1$ bit operations. There are finitely
+many transitions independent of $t$, and a scan or binary addition takes
+linear time in the counter width for fixed $m,B$. Summing over the updates
+and including the length-independent construction gives $O_{m,B}((n+1)^2)$ bit operations.
+
+\section{Consequences and scope}
+\paragraph{Increasing patterns.}
+He \cite[Theorem~1]{he} answered the counting question for positive
+$m,k$ in quadratic bit time. The single-matrix bound improves that cost.
+\begin{corollary}\label{cor:lis}
+For integers $m,n\ge0$ and $k\ge1$, the permutations of $[n]$ with all
+absolute adjacent differences at most $m$ and longest increasing subsequence
+of length at most $k-1$ can be counted in
+$O(f(m,k)(n+1)\log(n+2))$ bit operations for a computable $f$.
+\end{corollary}
+\begin{proof}
+A length-$k$ increasing subsequence is exactly an occurrence of $12\cdots k$.
+Apply the permutation bound in Theorem~1 to this single prohibition.
+The empty permutation has LIS zero. At $k=1$ it is the only survivor.
+\end{proof}
+
+\paragraph{Rationality.}
+He \cite[\S4, eq.~(6)]{he} gives the same matrix formula for increasing
+patterns and positive $m,k$. Schubr \cite[Theorem~1.3]{schubr} proves
+rationality for the positive-length series when $k\ge3$ and $m\ge1$.
+\begin{corollary}
+For any fixed integer $m\ge0$ and finite list $B$ of classical patterns,
+let $a_n$ count permutations of $[n]$ avoiding $B$ with all absolute
+adjacent differences at most $m$. Then $\sum_{n\ge0}a_nz^n$ is rational.
+\end{corollary}
+\begin{proof}
+Let $M(q,r)$ count all letters taking $q$ to $r$ in $D_{m,B}$.
+The automaton itself rejects out-of-range targets, so $a_n=eM^nu$.
+The formal geometric series gives $e(I-zM)^{-1}u$, rational since
+$\det(I-zM)$ has constant term one.
+\end{proof}
+
+\paragraph{Proper interval orderings.}
+Nadler \cite[\S9.3, p.~47]{nadler} asks about $123$-avoiding paths
+and information ``near the newest vertex.''
+He \cite[Theorems~2 and~3, pp.~5 and~7]{profiles} answers this
+question for $123$. For clique number $\omega$, the online
+maximum-insertion profile uses at most $(\omega+2)2^\omega$ states.
+At least $2^{\omega-2}$ states are necessary in the worst case
+for $\omega\ge2$ when each path's continuation count must be correct
+for every future input. After computing the neighborhood cutoffs,
+He \cite[\S6, p.~10]{profiles} bounds count arithmetic by
+$O(n^2\operatorname{poly}(\omega)2^\omega)$ bit operations.
+
+Our extension here is to arbitrary finite forbidden lists at bounded
+clique number. In a proper interval ordering an edge $\{i,k\}$ with
+$i<j<k$ forces both $\{i,j\}$ and $\{j,k\}$
+\cite{looges}. As in the proof of He's Theorem~2 \cite[p.~5]{profiles},
+$[i,k]$ is a clique. For interior $u<v$, first obtain $\{i,v\}$,
+then use $i<u<v$. Thus $k-i\le\omega-1$ and the local mask
+algorithm applies for $\omega\ge1$. It counts paths on the supplied
+graph. The minimum state space in Nadler's \S9.1 and the general
+maximum-insertion problem on p.~48 are outside this argument.
+
+\paragraph{Verification.}
+\href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerSuccessorCode.lean#L320}{\texttt{NadlerSuccessorCode.lean}} \cite{successor} gives the bijection between permutations and codes
+(\texttt{successorCodeEquiv}). \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L583}{\texttt{NadlerFiniteState.lean}} \cite{lean} defines the automaton
+and proves its lengthwise bijection (\texttt{acceptedWordsEquiv})
+and exact count (\texttt{count\_eq}). The bound on the width of each suffix counter is \texttt{table\_binary\_bound}. The bit costs, graph restriction,
+slot construction, ordered product and corollaries have written proofs here.
+The accompanying scripts compare word sets for ten lists,
+$0\le m\le2$, $0\le n\le6$ and test graph restrictions and ordered
+products for the same lists and bounds through $n=4$ using finite
+prefix trees. They also check slot assignments and decorated edges
+on all ordered graphs through four vertices.
+
+\begin{thebibliography}{99}
+\bibitem{nadler} N. Nadler, \emph{123-Avoiding permutations with an adjacency
+constraint}, \href{https://arxiv.org/abs/2610.02526v1}{arXiv:2610.02526v1} (2026).
+\bibitem{he} Z. He, \emph{Finite-state enumeration of bounded-jump pattern
+avoiders}, 30 November 2026,
+\href{https://worldresearchstate.com/research/papers/WRS-P000092/v/1/paper.pdf}{WRS-P000092-v1 (1.0)}.
+\bibitem{profiles} Z. He, \emph{Minimal continuation profiles for pattern-avoiding
+Hamiltonian paths}, 30 November 2026,
+\href{https://worldresearchstate.com/research/papers/WRS-P000443/v/1/paper.pdf}{WRS-P000443-v1}.
+\bibitem{schubr} S. Schubr, \emph{Permutations with bounded jumps and no
+long increasing subsequence}, first edition, 16 December 2026,
+\href{https://zenodo.org/records/25314451}{doi:10.5281/zenodo.25314451}.
+See also \href{https://zenodo.org/records/25518196}{edition 2},
+22 December 2026, Theorem~1.3 and \S2.
+\bibitem{mayama} T. Mayama and D. Akita, \emph{Finite-state enumeration of
+adjacency-constrained 132-avoiding permutations},
+\href{https://arxiv.org/abs/2605.23519v1}{arXiv:2605.23519v1} (2026).
+\bibitem{buchi} J. R. B\"uchi, \emph{Weak Second-Order Arithmetic and Finite
+Automata}, Z. Math. Logik Grundlag. Math. 6 (1960), 66--92.
+\href{https://doi.org/10.1002/malq.19600060105}{doi:10.1002/malq.19600060105}.
+\bibitem{lengauer} T. Lengauer, \emph{Black-white pebbles and graph separation},
+\href{https://doi.org/10.1007/BF00264496}{Acta Inform. 16 (1981), 465--475}.
+\bibitem{kin} N. G. Kinnersley, \emph{The vertex separation number of a graph
+equals its path-width},
+\href{https://doi.org/10.1016/0020-0190(92)90234-M}{Inform. Process. Lett. 42 (1992), 345--350}.
+\bibitem{looges} P. J. Looges and S. Olariu, \emph{Optimal greedy algorithms for
+indifference graphs},
+\href{https://doi.org/10.1016/0898-1221(93)90308-I}{Comput. Math. Appl. 25 (1993), 15--25}.
+\bibitem{fast} D. Harvey and J. van der Hoeven, \emph{Integer multiplication in
+time $O(n\log n)$},
+\href{https://doi.org/10.4007/annals.2021.193.2.4}{Ann. of Math. 193 (2021), 563--617}.
+\bibitem{ko} A. Karatsuba and Yu. Ofman, \emph{Umnozhenie mnogoznachnykh
+chisel na avtomatakh}, Dokl. Akad. Nauk SSSR 145 (1962), 293--294.
+English translation, \emph{Multiplication of multidigit numbers on automata},
+Soviet Physics Doklady 7 (1963), 595--596.
+\bibitem{lean} \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerFiniteState.lean#L583}{\texttt{NadlerFiniteState.lean}}, definitions and theorems at lines 583--712.
+\bibitem{successor} \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/Nadler/NadlerSuccessorCode.lean#L320}{\texttt{NadlerSuccessorCode.lean}}, successor-code equivalence at line 320.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

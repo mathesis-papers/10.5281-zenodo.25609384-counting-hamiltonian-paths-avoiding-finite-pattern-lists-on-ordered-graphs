@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-24"
+version: "4"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/nadler-2026-bounded-jump-finite-state?version=4"
+license: "CC-BY-4.0"
