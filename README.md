@@ -5,13 +5,15 @@
 We extend Zixuan He's solution (30 November 2026, WRS-P000092-v1, Theorem 1, p. 2) of Nadler's bounded-jump counting question (arXiv:2610.02526v1, §9.2, p. 47) to arbitrary finite lists of forbidden classical patterns by recording each value's successor. For fixed jump bound and list, we count the permutations of length n ≥ 2 in O(n log n) bit operations. More generally, suppose that at every cut in an ordered graph at most a fixed number of earlier vertices have a later neighbor. Given a sequence of reusable slots encoding the edges, we count avoiding oriented Hamiltonian paths in O(n log² n) bit operations, even when an edge spans the entire order.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25609385](https://doi.org/10.5281/zenodo.25609385)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25609384](https://doi.org/10.5281/zenodo.25609384)
 - License: CC-BY-4.0
 - Version: 4
 - Mathesis record: [nadler-2026-bounded-jump-finite-state](https://mathesis-omega-research.apps.chrono-ai.fun/papers/nadler-2026-bounded-jump-finite-state?version=4)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question. Mathesis, version 4. https://mathesis-omega-research.apps.chrono-ai.fun/papers/nadler-2026-bounded-jump-finite-state?version=4
+Haobo Ma, Wenlin Zhang (2026). Counting Hamiltonian paths avoiding finite pattern lists on ordered graphs of bounded vertex separation. Extending He's solution to Nadler's bounded-jump counting question. Mathesis, version 4. https://doi.org/10.5281/zenodo.25609385
 
 ## Statement progress
 
